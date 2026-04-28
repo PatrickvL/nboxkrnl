@@ -37,6 +37,16 @@ EXPORTNUM(2) DLLEXPORT VOID XBOXAPI AvSendTVEncoderOption
 	ULONG *Result
 );
 
+EXPORTNUM(3) DLLEXPORT ULONG XBOXAPI AvSetDisplayMode
+(
+	PVOID RegisterBase,
+	ULONG Step,
+	ULONG Mode,
+	ULONG Format,
+	ULONG Pitch,
+	ULONG FrameBuffer
+);
+
 EXPORTNUM(4) DLLEXPORT VOID XBOXAPI AvSetSavedDataAddress
 (
 	PVOID Address

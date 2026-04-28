@@ -3,6 +3,7 @@
 *
 * ergo720                Copyright (c) 2023
 * LukeUsher              Copyright (c) 2018
+* PatrickvL              Copyright (c) 2026
 *
 * This program is free software; you can redistribute it
 * and/or modify it under the terms of the GNU General Public
@@ -229,6 +230,20 @@ EXPORTNUM(2) VOID XBOXAPI AvSendTVEncoderOption
 	default:
 		RIP_API_FMT("Option 0x%08X with Param 0x%08X not implemented!", Option, Param);
 	}
+}
+
+EXPORTNUM(3) ULONG XBOXAPI AvSetDisplayMode
+(
+	PVOID RegisterBase,
+	ULONG Step,
+	ULONG Mode,
+	ULONG Format,
+	ULONG Pitch,
+	ULONG FrameBuffer
+)
+{
+	// Stub: display mode setup is handled by the host
+	return STATUS_SUCCESS;
 }
 
 EXPORTNUM(4) VOID XBOXAPI AvSetSavedDataAddress
