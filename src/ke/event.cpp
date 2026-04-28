@@ -3,6 +3,7 @@
 *
 * ergo720                Copyright (c) 2023
 * LukeUsher              Copyright (c) 2018
+* PatrickvL              Copyright (c) 2026
 *
 * This program is free software; you can redistribute it
 * and/or modify it under the terms of the GNU General Public
@@ -72,5 +73,18 @@ EXPORTNUM(145) LONG XBOXAPI KeSetEvent
 		KiUnlockDispatcherDatabase(OldIrql);
 	}
 
+	return OldState;
+}
+
+
+EXPORTNUM(138) LONG XBOXAPI KeResetEvent
+(
+	PKEVENT Event
+)
+{
+	KIRQL OldIrql = KeRaiseIrqlToDpcLevel();
+	LONG OldState = Event->Header.SignalState;
+	Event->Header.SignalState = 0;
+	KiUnlockDispatcherDatabase(OldIrql);
 	return OldState;
 }

@@ -400,3 +400,20 @@ VOID XBOXAPI KiTimerExpiration(PKDPC Dpc, PVOID DeferredContext, PVOID SystemArg
 
 	KiTimerListExpire(&TempList, DISPATCH_LEVEL);
 }
+
+
+EXPORTNUM(97) BOOLEAN XBOXAPI KeCancelTimer
+(
+	PKTIMER Timer
+)
+{
+	KIRQL OldIrql = KeRaiseIrqlToDpcLevel();
+
+	BOOLEAN Inserted = Timer->Header.Inserted;
+	if (Inserted) {
+		KiRemoveTimer(Timer);
+	}
+
+	KiUnlockDispatcherDatabase(OldIrql);
+	return Inserted;
+}

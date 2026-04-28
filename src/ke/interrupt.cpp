@@ -2,6 +2,7 @@
 * SPDX-License-Identifier: GPL-2.0+
 *
 * ergo720                Copyright (c) 2024
+* PatrickvL              Copyright (c) 2026
 *
 * This program is free software; you can redistribute it
 * and/or modify it under the terms of the GNU General Public
@@ -110,4 +111,26 @@ EXPORTNUM(109) VOID XBOXAPI KeInitializeInterrupt
 	PULONG PatchedHalpInterruptCommonOffset = (PULONG)&InterruptPatchedCode[0x37];
 	assert(*PatchedHalpInterruptCommonOffset == 0);
 	*PatchedHalpInterruptCommonOffset = (ULONG)&HalpInterruptCommon;
+}
+
+
+EXPORTNUM(100) VOID XBOXAPI KeDisconnectInterrupt
+(
+	PKINTERRUPT Interrupt
+)
+{
+	Interrupt->Connected = FALSE;
+}
+
+EXPORTNUM(153) BOOLEAN XBOXAPI KeSynchronizeExecution
+(
+	PKINTERRUPT Interrupt,
+	PKSYNCHRONIZE_ROUTINE SynchronizeRoutine,
+	PVOID SynchronizeContext
+)
+{
+	KIRQL OldIrql = KfRaiseIrql((KIRQL)Interrupt->Irql);
+	BOOLEAN Result = SynchronizeRoutine(SynchronizeContext);
+	KfLowerIrql(OldIrql);
+	return Result;
 }
