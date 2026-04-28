@@ -62,6 +62,7 @@ include_directories(
  "${NBOXKRNL_ROOT_DIR}/src/mm"
  "${NBOXKRNL_ROOT_DIR}/src/nt"
  "${NBOXKRNL_ROOT_DIR}/src/ob"
+ "${NBOXKRNL_ROOT_DIR}/src/phy"
  "${NBOXKRNL_ROOT_DIR}/src/ps"
  "${NBOXKRNL_ROOT_DIR}/src/rtl"
  "${NBOXKRNL_ROOT_DIR}/src/xc"
@@ -105,6 +106,7 @@ file (GLOB HEADERS
  "${NBOXKRNL_ROOT_DIR}/src/nt/zw.hpp"
  "${NBOXKRNL_ROOT_DIR}/src/ob/ob.hpp"
  "${NBOXKRNL_ROOT_DIR}/src/ob/obp.hpp"
+ "${NBOXKRNL_ROOT_DIR}/src/phy/phy.hpp"
  "${NBOXKRNL_ROOT_DIR}/src/ps/ps.hpp"
  "${NBOXKRNL_ROOT_DIR}/src/ps/psp.hpp"
  "${NBOXKRNL_ROOT_DIR}/src/rtl/exp_sup.hpp"
@@ -196,6 +198,7 @@ file (GLOB SOURCES
  "${NBOXKRNL_ROOT_DIR}/src/xc/rc4.cpp"
  "${NBOXKRNL_ROOT_DIR}/src/xc/sha.cpp"
  "${NBOXKRNL_ROOT_DIR}/src/xe/xe.cpp"
+ "${NBOXKRNL_ROOT_DIR}/src/phy/phy.cpp"
 
  "${NBOXKRNL_ROOT_DIR}/import/nanopdclib/functions/string/memcmp.c"
  "${NBOXKRNL_ROOT_DIR}/import/nanopdclib/functions/string/memcpy.c"
