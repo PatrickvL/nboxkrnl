@@ -2,6 +2,7 @@
 * SPDX-License-Identifier: GPL-2.0+
 *
 * ergo720                Copyright (c) 2025
+* PatrickvL              Copyright (c) 2026
 *
 * This program is free software; you can redistribute it
 * and/or modify it under the terms of the GNU General Public
@@ -19,6 +20,8 @@
 */
 
 #include "nt.hpp"
+#include "ob.hpp"
+#include "rtl.hpp"
 
 
 EXPORTNUM(196) NTSTATUS XBOXAPI NtDeviceIoControlFile
@@ -37,4 +40,15 @@ EXPORTNUM(196) NTSTATUS XBOXAPI NtDeviceIoControlFile
 {
 	return IopControlFile(FileHandle, Event, ApcRoutine, ApcContext, IoStatusBlock, IoControlCode, InputBuffer, InputBufferLength, OutputBuffer,
 		OutputBufferLength, IRP_MJ_DEVICE_CONTROL);
+}
+
+
+EXPORTNUM(217) NTSTATUS XBOXAPI NtQueryVirtualMemory
+(
+	PVOID BaseAddress,
+	PVOID MemoryInformation
+)
+{
+	// Stub: return STATUS_SUCCESS, the caller should check the output size
+	return STATUS_SUCCESS;
 }
