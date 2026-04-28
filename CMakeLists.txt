@@ -135,6 +135,7 @@ file (GLOB SOURCES
  "${NBOXKRNL_ROOT_DIR}/src/ex/ex.cpp"
  "${NBOXKRNL_ROOT_DIR}/src/ex/exp_sup.cpp"
  "${NBOXKRNL_ROOT_DIR}/src/ex/mutant.cpp"
+ "${NBOXKRNL_ROOT_DIR}/src/ex/semaphore.cpp"
  "${NBOXKRNL_ROOT_DIR}/src/ex/pool.cpp"
  "${NBOXKRNL_ROOT_DIR}/src/ex/rwlock.cpp"
  "${NBOXKRNL_ROOT_DIR}/src/hal/interrupt.cpp"
