@@ -2,6 +2,7 @@
 * SPDX-License-Identifier: GPL-2.0+
 *
 * ergo720                Copyright (c) 2023
+* PatrickvL              Copyright (c) 2026
 *
 * This program is free software; you can redistribute it
 * and/or modify it under the terms of the GNU General Public
@@ -56,6 +57,12 @@ EXPORTNUM(328) DLLEXPORT NTSTATUS XBOXAPI XeUnloadSection
 (
 	PXBE_SECTION Section
 );
+
+EXPORTNUM(323) DLLEXPORT extern XBOX_KEY_DATA XboxHDKey;
+
+EXPORTNUM(353) DLLEXPORT extern XBOX_KEY_DATA XboxLANKey;
+
+EXPORTNUM(355) DLLEXPORT extern XBOX_KEY_DATA XePublicKeyData;
 
 #ifdef __cplusplus
 }
