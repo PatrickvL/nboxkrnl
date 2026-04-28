@@ -193,6 +193,7 @@ file (GLOB SOURCES
  "${NBOXKRNL_ROOT_DIR}/src/rtl/string_lowercase.cpp"
  "${NBOXKRNL_ROOT_DIR}/src/rtl/string_uppercase.cpp"
  "${NBOXKRNL_ROOT_DIR}/src/xc/crypto.cpp"
+ "${NBOXKRNL_ROOT_DIR}/src/xc/rc4.cpp"
  "${NBOXKRNL_ROOT_DIR}/src/xc/sha.cpp"
  "${NBOXKRNL_ROOT_DIR}/src/xe/xe.cpp"
 
