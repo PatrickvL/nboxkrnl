@@ -2,6 +2,7 @@
 * SPDX-License-Identifier: GPL-2.0+
 *
 * ergo720                Copyright (c) 2023
+* PatrickvL              Copyright (c) 2026
 *
 * This program is free software; you can redistribute it
 * and/or modify it under the terms of the GNU General Public
@@ -88,6 +89,11 @@ EXPORTNUM(47) DLLEXPORT VOID XBOXAPI HalRegisterShutdownNotification
 EXPORTNUM(48) DLLEXPORT VOID FASTCALL HalRequestSoftwareInterrupt
 (
 	KIRQL Request
+);
+
+EXPORTNUM(49) DLLEXPORT VOID XBOXAPI HalReturnToFirmware
+(
+	ULONG Routine
 );
 
 EXPORTNUM(50) DLLEXPORT NTSTATUS XBOXAPI HalWriteSMBusValue

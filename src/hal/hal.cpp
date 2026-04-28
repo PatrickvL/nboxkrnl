@@ -2,6 +2,7 @@
 * SPDX-License-Identifier: GPL-2.0+
 *
 * ergo720                Copyright (c) 2023
+* PatrickvL              Copyright (c) 2026
 *
 * This program is free software; you can redistribute it
 * and/or modify it under the terms of the GNU General Public
@@ -243,6 +244,15 @@ EXPORTNUM(47) VOID XBOXAPI HalRegisterShutdownNotification
 	}
 
 	KfLowerIrql(OldIrql);
+}
+
+EXPORTNUM(49) VOID XBOXAPI HalReturnToFirmware
+(
+	ULONG Routine
+)
+{
+	// On a real Xbox this reboots or powers off. In the emulator we just halt.
+	RIP_API_MSG("halting");
 }
 
 EXPORTNUM(50) NTSTATUS XBOXAPI HalWriteSMBusValue
