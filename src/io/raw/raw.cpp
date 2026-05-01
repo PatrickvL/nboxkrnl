@@ -18,10 +18,10 @@
 * 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
 */
 
-#include "raw.hpp"
+#include "hdd.hpp"
 #include "mm.hpp"
+#include "raw.hpp"
 #include "rtl.hpp"
-#include "../hdd/hdd.hpp"
 #include <assert.h>
 
 

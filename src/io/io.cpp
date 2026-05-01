@@ -19,13 +19,13 @@
 * 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
 */
 
+#include "cdrom.hpp"
 #include "ex.hpp"
-#include "rtl.hpp"
-#include "obp.hpp"
-#include "nt.hpp"
 #include "halp.hpp"
-#include "cdrom\cdrom.hpp"
-#include "hdd\hdd.hpp"
+#include "hdd.hpp"
+#include "nt.hpp"
+#include "obp.hpp"
+#include "rtl.hpp"
 #include <string.h>
 
 // IDE channel object stub
